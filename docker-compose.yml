@@ -1,0 +1,21 @@
+services:
+  airflow:
+    build:
+      context: ./docker
+      dockerfile: airflow.Dockerfile
+    command: standalone   # all Airflow parts in one container: local learning only
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      HF_HOME: /opt/airflow/project/data/hf
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/project/src
+      - ./scripts:/opt/airflow/project/scripts
+      - ./tests:/opt/airflow/project/tests
+      - pipeline-data:/opt/airflow/project/data
+      - ${USERPROFILE}/.aws:/home/airflow/.aws
+
+volumes:
+  pipeline-data:

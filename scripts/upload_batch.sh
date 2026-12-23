@@ -15,3 +15,6 @@ for table in towers subscribers sessions complaints; do
   upload "data/silver/$table/$BATCH" "$S3/silver/$table/$BATCH"
 done
 upload "data/quarantine/sessions/$BATCH" "$S3/quarantine/sessions/$BATCH"
+for table in complaints_tagged tower_health alerts; do
+  upload "data/gold/$table/$BATCH" "$S3/gold/$table/$BATCH"
+done
