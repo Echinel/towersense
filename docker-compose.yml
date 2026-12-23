@@ -1,13 +1,32 @@
 services:
+  warehouse:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: towersense
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:?Set WAREHOUSE_PASSWORD in .env}
+      POSTGRES_DB: towersense
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U towersense"]
+      interval: 5s
+      retries: 10
+
   airflow:
     build:
       context: ./docker
       dockerfile: airflow.Dockerfile
+    depends_on:
+      warehouse:
+        condition: service_healthy
     command: standalone   # all Airflow parts in one container: local learning only
     ports:
       - "127.0.0.1:8080:8080"
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      WAREHOUSE_URL: postgresql://towersense:${WAREHOUSE_PASSWORD}@warehouse:5432/towersense
       HF_HOME: /opt/airflow/project/data/hf
     volumes:
       - ./dags:/opt/airflow/dags
@@ -19,3 +38,4 @@ services:
 
 volumes:
   pipeline-data:
+  warehouse-data:

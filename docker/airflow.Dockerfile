@@ -14,3 +14,4 @@ RUN python -m venv /opt/pipeline \
  && /opt/pipeline/bin/pip install --no-cache-dir pyspark==4.1.2 numpy \
       transformers==5.26.0 pandas==3.1.2 pyarrow==26.0.1 \
  && mkdir -p /opt/airflow/project/data
+RUN /opt/pipeline/bin/pip install --no-cache-dir 'psycopg[binary]==3.3.9'

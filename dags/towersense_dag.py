@@ -1,4 +1,4 @@
-"""TowerSense daily pipeline: generate -> clean -> tag -> detect -> check -> upload."""
+"""TowerSense daily pipeline: generate -> clean -> tag -> detect -> check -> upload -> load."""
 from datetime import datetime, timedelta
 
 from airflow.providers.standard.operators.bash import BashOperator
@@ -15,6 +15,7 @@ STEPS = {
     "detect_anomalies": f"{SPARK} src/detect_anomalies.py {DATE}",
     "quality_check": f"{SPARK} src/quality_check.py {DATE}",
     "upload": "bash scripts/upload_batch.sh {{ ds }}",
+    "load_postgres": f"python src/load_postgres.py {DATE}",
 }
 
 with DAG(
