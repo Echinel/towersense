@@ -1,0 +1,11 @@
+complaint_text,category
+"My calls cut off after a few seconds",dropped_calls
+"The line goes dead while I am still talking",dropped_calls
+"Videos keep buffering on mobile data",slow_data
+"The internet is crawling tonight",slow_data
+"My phone shows no bars at home",no_signal
+"There has been no network here all day",no_signal
+"Money was taken from my airtime for nothing",billing
+"My invoice is higher than it should be",billing
+"Please help me move to a contract package",account
+"How can I update my email address?",account
